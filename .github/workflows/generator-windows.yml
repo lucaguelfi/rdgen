@@ -813,7 +813,7 @@ jobs:
     needs: [build-for-windows-flutter]
     runs-on: ubuntu-latest
     continue-on-error: true
-    if: always()
+    if: needs.build-for-windows-flutter.result != 'cancelled'
     steps:
       - name: Delete secrets artifact
         uses: geekyeggo/delete-artifact@v6
