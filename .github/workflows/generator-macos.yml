@@ -814,7 +814,7 @@ jobs:
     needs: [build-for-macos]
     runs-on: ubuntu-latest
     continue-on-error: true
-    if: always()
+    if: needs.build-for-macos.result != 'cancelled'
     steps:
       - name: Delete secrets artifact
         uses: geekyeggo/delete-artifact@v6
