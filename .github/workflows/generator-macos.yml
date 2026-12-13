@@ -151,6 +151,9 @@ jobs:
       - name: Install imagemagick and potrace and nasm and and
         shell: bash
         run: |
+          for p in $(brew list --formula 2>/dev/null | grep '^python@'); do
+            brew unlink "$p" 2>/dev/null || true
+          done
           brew install imagemagick potrace nasm cmake gcc wget ninja
           echo "$(brew --prefix imagemagick)/bin" >> $GITHUB_PATH
 
